@@ -1,0 +1,166 @@
+<template>
+    <!-- Category Tabs -->
+    <div class="category-container">
+        <button class="tab" onclick={showApartments}>Apartments</button>
+        <button class="tab" onclick={showVillas}>Villas</button>
+        <button class="tab" onclick={showPlots}>Plots</button>
+    </div>
+
+    <!-- Apartments Section -->
+    <template if:true={showApartmentSection}>
+        <h2 class="heading">Available Apartments in Chennai</h2>
+        <div class="grid">
+            <template for:each={apartments} for:item="apt">
+                <div key={apt.id} class="card">
+                    <img src={apt.image} alt={apt.name} class="card-img" />
+                    <h3 class="card-title">{apt.name}</h3>
+                    <p class="card-sub">{apt.location}</p>
+                    <button class="view-btn" data-id={apt.id} data-type="apartment" onclick={openModal}>
+                        View More
+                    </button>
+                </div>
+            </template>
+        </div>
+    </template>
+
+    <!-- Villas Section -->
+    <template if:true={showVillaSection}>
+        <h2 class="heading">Luxury Villas in Chennai</h2>
+        <div class="grid">
+            <template for:each={villas} for:item="vil">
+                <div key={vil.id} class="card">
+                    <img src={vil.image} alt={vil.name} class="card-img" />
+                    <h3 class="card-title">{vil.name}</h3>
+                    <p class="card-sub">{vil.location}</p>
+                    <button class="view-btn" data-id={vil.id} data-type="villa" onclick={openModal}>
+                        View More
+                    </button>
+                </div>
+            </template>
+        </div>
+    </template>
+
+    <!-- Plots Section -->
+    <template if:true={showPlotSection}>
+        <h2 class="heading">Residential Plots in Chennai</h2>
+        <div class="grid">
+            <template for:each={plots} for:item="plt">
+                <div key={plt.id} class="card">
+                    <img src={plt.image} alt={plt.name} class="card-img" />
+                    <h3 class="card-title">{plt.name}</h3>
+                    <p class="card-sub">{plt.location}</p>
+                    <button class="view-btn" data-id={plt.id} data-type="plot" onclick={openModal}>
+                        View More
+                    </button>
+                </div>
+            </template>
+        </div>
+    </template>
+
+    <!-- Popup Modal -->
+    <template if:true={selectedProperty}>
+        <section class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-box">
+                <button class="close-btn" onclick={closeModal} title="Close">✕</button>
+                <div class="image-wrap">
+                    <img src={selectedProperty.image} alt={selectedProperty.name} class="modal-img" />
+                </div>
+
+                <div class="modal-details">
+                    <h2 id="modalTitle" class="modal-heading">{selectedProperty.name}</h2>
+                    <p class="meta"><strong>Location:</strong> {selectedProperty.location}</p>
+                    <p class="meta"><strong>Facilities:</strong> {selectedProperty.facilities}</p>
+
+                    <h3 class="form-title">Enquiry Form</h3>
+
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <lightning-input
+                                label="First Name"
+                                value={leadFirstName}
+                                onchange={handleFirstName}
+                                required
+                                class="input-field"
+                            ></lightning-input>
+                        </div>
+
+                        <div class="form-field">
+                            <lightning-input
+                                label="Last Name"
+                                value={leadLastName}
+                                onchange={handleLastName}
+                                required
+                                class="input-field"
+                            ></lightning-input>
+                        </div>
+
+                        <div class="form-field">
+                            <lightning-input
+                                type="email"
+                                label="Email"
+                                value={leadEmail}
+                                onchange={handleEmail}
+                                required
+                                class="input-field"
+                            ></lightning-input>
+                        </div>
+
+                        <div class="form-field">
+                            <lightning-input
+                                type="phone"
+                                label="Phone"
+                                value={leadPhone}
+                                onchange={handlePhone}
+                                required
+                                class="input-field"
+                            ></lightning-input>
+                        </div>
+
+                        <div class="form-field">
+                            <lightning-input
+                                label="Your Current Location"
+                                value={customerLocation}
+                                onchange={handleCustomerLocation}
+                                class="input-field"
+                            ></lightning-input>
+                        </div>
+
+                        <div class="form-field">
+                            <lightning-input
+                                label="Budget Range"
+                                value={budgetRange}
+                                disabled
+                                class="input-field"
+                            ></lightning-input>
+                        </div>
+
+                        <div class="form-field full">
+                            <lightning-input
+                                label="Property Type"
+                                value={propertyType}
+                                disabled
+                                class="input-field"
+                            ></lightning-input>
+                        </div>
+
+                        <div class="form-field full">
+                            <lightning-input
+                                label="Property Location"
+                                value={propertyLocation}
+                                onchange={handlePropertyLocation}
+                                disabled
+                               
+                                class="input-field"
+                            ></lightning-input>
+                        </div>
+                    </div>
+
+                    <div class="button-row">
+                        <button class="cancel-btn" onclick={closeModal}>Cancel</button>
+                        <button class="submit-btn" onclick={submitLead}>Submit Enquiry</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+</template>

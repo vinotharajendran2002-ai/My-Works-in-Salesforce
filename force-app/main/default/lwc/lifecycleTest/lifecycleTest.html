@@ -1,0 +1,15 @@
+<template>
+    <lightning-card title="Case ">
+
+        <template for:each={cases} for:item="c">
+            <p key={c.Id}>
+                {c.CaseNumber} - {c.Subject} - {c.Status}
+            </p>
+        </template>
+
+        <template if:false={cases}>
+            <p>No records found</p>
+        </template>
+
+    </lightning-card>
+</template>

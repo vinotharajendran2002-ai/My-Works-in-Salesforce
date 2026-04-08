@@ -1,0 +1,22 @@
+<template>
+
+    <lightning-card title="Accounts Lazy Loading">
+
+        <div class="scroll-area" onwheel={handleScroll}>
+
+            <lightning-datatable
+                key-field="Id"
+                data={accounts}
+                columns={columns}
+                hide-checkbox-column>
+            </lightning-datatable>
+
+        </div>
+
+        <p class="slds-m-around_small">
+
+            Page {pageNumber} of {totalPages}
+            
+        </p>
+    </lightning-card>
+</template>

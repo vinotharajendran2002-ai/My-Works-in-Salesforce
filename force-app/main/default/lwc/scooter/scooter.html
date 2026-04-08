@@ -1,0 +1,53 @@
+<template>
+
+    <!-- Scooter List -->
+    <div class="grid">
+        <template for:each={scooters} for:item="item">
+            <div key={item.name}
+                 class="card"
+                 data-name={item.name}
+                 onclick={handleOpenModal}>
+
+                <img src={item.img} class="bike-img" />
+                <p class="label">{item.name}</p>
+
+            </div>
+        </template>
+    </div>
+
+    <!-- Modal Popup -->
+    <template if:true={openModal}>
+        <section class="modal">
+
+            <div class="modal-content">
+
+                <!-- Close(X) button -->
+                <button class="close-btn" onclick={handleCloseModal}>✖</button>
+
+                <!-- Scooter Image -->
+                <img src={selectedScooter.img} class="popup-img"/>
+
+                <!-- Scooter Name -->
+                <h2 class="title">{selectedScooter.name}</h2>
+
+                <!-- Details -->
+                <div class="details-grid">
+                    <template for:each={selectedScooter.details} for:item="d">
+                        <div key={d.label} class="detail-box">
+                            <p class="detail-title">{d.label}</p>
+                            <p class="detail-value">{d.value}</p>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- CANCEL BUTTON -->
+                <button class="cancel-button" onclick={handleCloseModal}>
+                    Cancel
+                </button>
+
+            </div>
+
+        </section>
+    </template>
+
+</template>

@@ -1,0 +1,14 @@
+<template>
+    <lightning-card title="Receipts">
+
+        <lightning-button label="New Receipt" onclick={openModal}></lightning-button>
+
+        <template if:true={showModal}>
+            <c-receipt-modal 
+                contact-id={recordId} 
+                onclosemodal={closeModal}>
+            </c-receipt-modal>
+        </template>
+        
+    </lightning-card>
+</template>

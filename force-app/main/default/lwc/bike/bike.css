@@ -1,0 +1,146 @@
+/* Bike container & cards */
+.bike-container {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.bike-card {
+  cursor: pointer;
+  width: 210px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(22, 50, 92, 0.1);
+  border-radius: 12px;
+  background: #ffffff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  padding: 12px;
+}
+
+.bike-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(22, 50, 92, 0.15);
+}
+
+.bike-image {
+  width: 100%;
+  border-radius: 12px;
+  border: 2px solid #16325c;
+  box-shadow: 0 8px 15px rgba(22, 50, 92, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.bike-image:hover {
+  transform: scale(1.08);
+}
+
+.bike-name {
+  margin-top: 14px;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #16325c;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Popup modal styling */
+.slds-modal__container {
+  border-radius: 20px;
+  box-shadow: 0 16px 40px rgba(22, 50, 92, 0.3);
+  max-width: 480px;
+  width: 90vw;
+  padding: 28px 32px 32px 32px;
+  background: linear-gradient(135deg, #ffffff, #f7f9fc);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.slds-modal__header {
+  border-bottom: 2px solid #e6e9f0;
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.slds-text-heading_medium {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #0a1f44;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* Close button styling */
+.slds-modal__close {
+  color: #6b7280;
+  background-color: transparent;
+  border: none;
+  font-size: 1.75rem;
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 8px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  cursor: pointer;
+}
+
+.slds-modal__close:hover,
+.slds-modal__close:focus {
+  background-color: #16325c;
+  color: #ffffff;
+  outline: none;
+  box-shadow: 0 0 8px #16325caa;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+  font-size: 1rem;
+  color: #1f2937;
+}
+
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+}
+
+th {
+  font-weight: 600;
+  background: #f0f4f8;
+  border-radius: 12px 0 0 12px;
+  color: #374151;
+  box-shadow: inset 4px 0 0 #16325c;
+  width: 35%;
+}
+
+td {
+  background: #ffffff;
+  border-radius: 0 12px 12px 0;
+  box-shadow: inset -4px 0 0 #e0e7ff;
+  font-weight: 500;
+}
+
+/* Backdrop */
+.slds-backdrop_open {
+  background: rgba(22, 50, 92, 0.55);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+/* Responsive tweaks */
+@media (max-width: 500px) {
+  .bike-card {
+    width: 100%;
+  }
+  .slds-modal__container {
+    padding: 20px 24px 24px 24px;
+  }
+  th, td {
+    padding: 10px 12px;
+  }
+  .slds-text-heading_medium {
+    font-size: 1.25rem;
+  }
+}

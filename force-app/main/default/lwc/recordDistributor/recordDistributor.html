@@ -1,0 +1,107 @@
+<template>
+    <lightning-card title="Account Distribution">
+
+        <div class="slds-m-around_medium">
+
+            <!-- FILTER INPUT -->
+            <lightning-combobox
+                label="Field"
+                options={fieldOptions}
+                value={filter.field}
+                onchange={handleFieldChange}
+                class="slds-m-bottom_small">
+            </lightning-combobox>
+
+            <lightning-combobox
+                label="Operator"
+                options={operatorOptions}
+                value={filter.operator}
+                onchange={handleOperatorChange}
+                class="slds-m-bottom_small">
+            </lightning-combobox>
+
+            <lightning-input
+                label="Value"
+                value={filter.value}
+                onchange={handleValueChange}
+                class="slds-m-bottom_small">
+            </lightning-input>
+
+            <!-- ADD FILTER -->
+            <lightning-button
+                label="Add Filter"
+                onclick={addFilter}
+                class="slds-m-bottom_small">
+            </lightning-button>
+
+            <!-- FILTER CHIPS -->
+            <template if:true={filters.length}>
+                <div class="slds-m-vertical_small">
+                    <template for:each={filters} for:item="f" for:index="index">
+                        <span key={f.id} class="slds-badge slds-m-right_small">
+                            {f.field} {f.operator} {f.value}
+
+                            <lightning-button-icon
+                                icon-name="utility:close"
+                                size="x-small"
+                                class="slds-m-left_x-small"
+                                data-index={index}
+                                onclick={removeFilter}>
+                            </lightning-button-icon>
+                        </span>
+                    </template>
+                </div>
+            </template>
+
+            <!-- LOGIC -->
+            <lightning-combobox
+                label="Filter Logic"
+                value={logic}
+                options={logicOptions}
+                onchange={handleLogicChange}
+                class="slds-m-top_small">
+            </lightning-combobox>
+
+            <!-- APPLY -->
+            <lightning-button
+                label="Apply Filter"
+                variant="brand"
+                onclick={applyFilter}
+                class="slds-m-top_small">
+            </lightning-button>
+
+        </div>
+
+        <!-- DATATABLE (VISIBLE ONLY AFTER APPLY) -->
+        <template if:true={showDataTable}>
+            <lightning-datatable
+                key-field="Id"
+                data={records}
+                columns={columns}
+                onrowselection={handleRowSelection}>
+            </lightning-datatable>
+        </template>
+
+        <!-- ASSIGN USER -->
+        <template if:true={showAssignSection}>
+            <div class="slds-m-around_medium">
+
+                <lightning-combobox
+                    label="Assign To User"
+                    options={userOptions}
+                    value={selectedUser}
+                    onchange={handleUserChange}>
+                </lightning-combobox>
+
+                <lightning-button
+                    label="Assign Selected Records"
+                    variant="brand"
+                    class="slds-m-top_small"
+                    onclick={assignRecords}>
+                </lightning-button>
+
+            </div>
+        </template>
+
+    </lightning-card>
+</template>

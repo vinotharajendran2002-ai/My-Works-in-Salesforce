@@ -1,0 +1,28 @@
+<template>
+    <section class="slds-modal slds-fade-in-open" role="dialog" aria-modal="true">
+
+        <div class="slds-modal__container">
+
+            <header class="slds-modal__header">
+                <h2 class="slds-text-heading_medium">New Receipt</h2>
+            </header>
+
+            <div class="slds-modal__content slds-p-around_medium">
+
+                <lightning-input type="number" label="Amount" value={amount} data-field="amount" onchange={handleChange}></lightning-input>
+                
+                <lightning-combobox label="Mode of Pay" value={modeOfPay} options={modeOptions} data-field="modeOfPay" onchange={handleChange}></lightning-combobox>
+                
+                <lightning-input type="date" label="Amount Paid Date" value={amountPaidDate} data-field="amountPaidDate" onchange={handleChange}></lightning-input>
+            </div>
+
+            <footer class="slds-modal__footer">
+                
+    <lightning-button label="Cancel" variant="neutral" onclick={handleCancel}></lightning-button>
+    <lightning-button label="Submit" variant="brand" onclick={handleSubmit} class="slds-m-left_small"></lightning-button>
+</footer>
+
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

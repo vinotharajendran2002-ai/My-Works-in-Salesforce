@@ -1,0 +1,168 @@
+/* ========== GRID LIST ========== */
+.grid {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 25px;
+}
+
+/* ========== SCOOTER CARD ========== */
+.card {
+    text-align: center;
+    cursor: pointer;
+    width: 230px;
+    padding: 15px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+    transition: 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+}
+
+/* PERFECT PROFESSIONAL SCOOTER IMAGE (16:9 RATIO) */
+.bike-img {
+    width: 100%;
+    height: 140px;              /* Fixed clean height */
+    object-fit: contain;        /* No cropping */
+    background: #f5f5f5;        /* Looks like a catalog */
+    border-radius: 12px;
+    padding: 8px;
+}
+
+/* CARD LABEL */
+.label {
+    margin-top: 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #333;
+}
+
+
+
+/* ========== MODAL BACKDROP ========== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.25s ease;
+    padding: 20px;
+}
+
+/* ========== POPUP WINDOW ========== */
+.modal-content {
+    background: #fff;
+    padding: 22px;
+    border-radius: 14px;
+    width: 420px;               /* Reduced size */
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: popUp 0.25s ease;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+/* CLOSE ICON */
+.close-btn {
+    float: right;
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #555;
+}
+
+.close-btn:hover {
+    color: #000;
+}
+
+
+
+/* ========== POPUP IMAGE (Professional Look) ========== */
+.popup-img {
+    width: 100%;
+    height: 200px;              /* Not too big, not too small */
+    object-fit: contain;        /* Retains original shape */
+    background: #f5f5f5;
+    border-radius: 12px;
+    padding: 10px;
+    margin: 15px 0;
+}
+
+
+
+/* ========== DETAILS GRID ========== */
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.detail-box {
+    padding: 12px;
+    background: #fafafa;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.detail-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.detail-value {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #222;
+}
+
+
+
+/* ========== CANCEL BUTTON ========== */
+.cancel-button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    background: #e53e3e;
+    color: white;
+    transition: 0.2s ease;
+}
+
+.cancel-button:hover {
+    background: #c53030;
+}
+
+
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popUp {
+    from {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

@@ -1,0 +1,41 @@
+<template>
+
+<lightning-card title="College Information">
+
+<div class="slds-m-around_medium slds-grid slds-gutters">
+
+<div class="slds-col">
+<lightning-button label="Department" onclick={showDepartment}></lightning-button>
+</div>
+
+<div class="slds-col">
+<lightning-button label="Student Information" onclick={showStudent}></lightning-button>
+</div>
+
+</div>
+
+
+<template if:true={isDepartment}>
+
+<lightning-record-form
+object-api-name="Departments__c"
+layout-type="Full"
+mode="edit">
+</lightning-record-form>
+
+</template>
+
+
+<template if:true={isStudent}>
+
+<lightning-record-form
+object-api-name="Students__c"
+layout-type="Full"
+mode="edit">
+</lightning-record-form>
+
+</template>
+
+</lightning-card>
+
+</template>

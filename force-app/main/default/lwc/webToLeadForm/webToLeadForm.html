@@ -1,0 +1,51 @@
+<template>
+    <lightning-card title="Lead Information Form" icon-name="standard:lead">
+        <div class="slds-p-around_medium">
+            <lightning-input label="First Name" value={firstName} onchange={handleChange} data-field="firstName"></lightning-input>
+            <lightning-input label="Last Name" value={lastName} onchange={handleChange} data-field="lastName"></lightning-input>
+            <lightning-input type="email" label="Email" value={email} onchange={handleChange} data-field="email"></lightning-input>
+            <lightning-input type="tel" label="Phone Number" value={phone} onchange={handleChange} data-field="phone"></lightning-input>
+            <lightning-input label="Your Location" value={yourLocation} onchange={handleChange} data-field="yourLocation"></lightning-input>
+
+            <lightning-combobox
+                label="Lead Source"
+                value={leadSource}
+                options={leadSourceOptions}
+                placeholder="Select Lead Source"
+                onchange={handleChange}
+                data-field="leadSource">
+            </lightning-combobox>
+
+            <lightning-combobox
+                label="Budget Range"
+                value={budgetRange}
+                options={budgetRangeOptions}
+                placeholder="Select Budget Range"
+                onchange={handleChange}
+                data-field="budgetRange">
+            </lightning-combobox>
+
+            <lightning-combobox
+                label="Property Location"
+                value={propertyLocation}
+                options={propertyLocationOptions}
+                placeholder="Select Property Location"
+                onchange={handleChange}
+                data-field="propertyLocation">
+            </lightning-combobox>
+
+            <lightning-combobox
+                label="Property Type"
+                value={propertyType}
+                options={propertyTypeOptions}
+                placeholder="Select Property Type"
+                onchange={handleChange}
+                data-field="propertyType">
+            </lightning-combobox>
+
+            <div class="slds-m-top_medium">
+                <lightning-button variant="brand" label="Submit" onclick={handleSubmit}></lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

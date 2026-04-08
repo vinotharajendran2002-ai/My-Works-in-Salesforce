@@ -1,0 +1,4 @@
+.scroll-area {
+    height: 200px;        /* Fixed height for datatable */
+    overflow: hidden;     /* Hide default scrollbars */
+}

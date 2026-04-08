@@ -1,0 +1,60 @@
+<template>
+
+  
+    <div class="slds-p-around_medium">
+
+
+        // Search Product - Button
+        <lightning-input 
+            label="Search Product" 
+            placeholder="Enter product name"
+            value={searchKey}
+            onchange={handleInputChange}>
+        </lightning-input>
+
+
+           // Fetch Product  - Button
+        <div class="slds-m-top_small">
+            <lightning-button 
+                label="Fetch Products" 
+                variant="brand"
+                onclick={handleFetchProducts}>
+            </lightning-button>
+
+              // Reset - Button
+            <lightning-button 
+                label="Reset"
+                class="slds-m-left_small"
+                onclick={handleReset}>
+            </lightning-button>
+        </div>
+
+    </div>
+
+    // Product List 
+    <template if:true={products}>
+
+    <template for:each={products} for:item="product">
+        <div key={product.id}>
+
+            <p><b>{product.title}</b></p>
+            <p>Price: {product.price}</p>
+            <p>Stock: {product.stock}</p>
+            <p>Location: {product.location}</p>
+
+            <hr/>
+
+        </div>
+    </template>
+
+</template>
+
+    No Products 
+    <template if:true={noProducts}>
+        
+        <p class="slds-p-around_medium slds-text-color_error">
+            No products found
+        </p>
+    </template>
+
+</template>

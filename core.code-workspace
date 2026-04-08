@@ -1,0 +1,20 @@
+{
+  "folders": [
+    {
+      "path": "c:/Users/Home/LWC DEMO ORG"
+    }
+  ],
+  "settings": {
+    "eslint.workingDirectories": [
+      "c:/Users/Home/LWC DEMO ORG"
+    ],
+    "eslint.validate": [
+      "javascript",
+      "typescript"
+    ],
+    "eslint.options": {
+      "overrideConfigFile": "c:\\Users\\Home\\LWC DEMO ORG\\.eslintrc.json"
+    },
+    "xml.preferences.showSchemaDocumentationType": "none"
+  }
+}

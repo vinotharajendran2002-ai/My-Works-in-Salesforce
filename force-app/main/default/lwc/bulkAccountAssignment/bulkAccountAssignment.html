@@ -1,0 +1,101 @@
+<template>
+
+<lightning-card title="Bulk Record Assignment">
+
+    <div class="slds-m-around_medium slds-grid slds-gutters">
+
+        <div class="slds-col">
+            <lightning-button
+                label="Add Filter"
+                variant="brand"
+                onclick={handleAddFilter}>
+            </lightning-button>
+        </div>
+
+        <div class="slds-col">
+            <lightning-button
+                label="Apply Filter"
+                variant="success"
+                onclick={handleApplyFilter}>
+            </lightning-button>
+        </div>
+
+        <div class="slds-col">
+            <lightning-button
+                label="Remove All"
+                variant="destructive"
+                onclick={handleRemoveFilters}>
+            </lightning-button>
+        </div>
+
+    </div>
+
+    <!-- FILTER TABLE -->
+
+    <template if:true={filters.length}>
+
+        <table class="slds-table slds-table_bordered">
+            <thead>
+                <tr>
+                    <template for:each={filterColumns} for:item="col">
+                        <th key={col}>{col}</th>
+                    </template>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={filters} for:item="filter">
+                    <tr key={filter.id}>
+                        <td>{filter.number}</td>
+                        <td>{filter.field}</td>
+                        <td>{filter.operator}</td>
+                        <td>{filter.value}</td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+
+    </template>
+
+    <!-- RECORD TABLE -->
+
+    <template if:true={records.length}>
+        <lightning-datatable
+            key-field="Id"
+            data={records}
+            columns={columns}
+            onrowselection={handleRowSelection}>
+        </lightning-datatable>
+    </template>
+
+    <!-- USER ASSIGNMENT -->
+
+    <template if:true={records.length}>
+        <div class="slds-m-around_medium">
+            <lightning-combobox
+                label="Select User"
+                options={userOptions}
+                value={selectedUserId}
+                onchange={handleUserChange}>
+            </lightning-combobox>
+
+            <lightning-button
+                label="Assign Records"
+                variant="brand"
+                onclick={handleAssign}>
+            </lightning-button>
+        </div>
+    </template>
+
+    <!-- FILTER POPUP -->
+
+    <template if:true={showPopup}>
+        <c-filter-popup
+            field-options={fieldOptions}
+            onsave={saveFilter}
+            onclose={closePopup}>
+        </c-filter-popup>
+    </template>
+
+</lightning-card>
+
+</template>
